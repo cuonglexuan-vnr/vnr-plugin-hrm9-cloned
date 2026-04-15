@@ -12,15 +12,15 @@ Sync Impact Report
   - Governance
 - Removed sections: N/A
 - Downstream files reviewed:
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-specify.md
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-plan.md
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-tasks.md
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-implement.md
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-clarify.md
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-analyze.md
-  - ✅ reviewed-no-change vnr-speckit/commands/vnr-checklist.md
-  - ✅ reviewed-no-change vnr-speckit/skills/vnr-context-retrieval/SKILL.md
-  - ✅ reviewed-no-change vnr-speckit/hooks/pre-flight-check.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-specify.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-plan.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-tasks.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-implement.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-clarify.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-analyze.md
+  - ✅ reviewed-no-change vnr-plugin/commands/vnr-checklist.md
+  - ✅ reviewed-no-change vnr-plugin/skills/vnr-context-retrieval/SKILL.md
+  - ✅ reviewed-no-change vnr-plugin/hooks/pre-flight-check.md
 - Follow-up TODOs:
   - Bổ sung RATIFIED_DATE khi team xác nhận ngày thông qua chính thức
 -->
@@ -154,7 +154,7 @@ Hệ thống backend sử dụng Reflection rộng rãi (EF6 entity mapping, Cal
 
 ## Frontend Workflow Rules
 
-**Golden rule**Khi implement frontend, đọc file `vnr-speckit/standards/05-internal-fe-framework-and-flow.md` để hiểu và ưu tiên dùng framework nội bộ (vnr-module). Lưới dữ liệu phải dùng các component liên quan đến lưới trong bộ vnr-module (ví dụ: vnr-grid[-*], vnr-toolbar), các form control phải dùng bộ control của vnr-module (ví dụ: vnr-button, vnr-select, vnr-input).
+**Golden rule**Khi implement frontend, đọc file `vnr-plugin/standards/05-internal-fe-framework-and-flow.md` để hiểu và ưu tiên dùng framework nội bộ (vnr-module). Lưới dữ liệu phải dùng các component liên quan đến lưới trong bộ vnr-module (ví dụ: vnr-grid[-*], vnr-toolbar), các form control phải dùng bộ control của vnr-module (ví dụ: vnr-button, vnr-select, vnr-input).
 
 ### Component Conventions
 

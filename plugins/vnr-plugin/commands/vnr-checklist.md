@@ -1,4 +1,4 @@
----
+﻿---
 description: Tạo checklist tùy biến cho feature hiện tại để kiểm tra chất lượng requirement theo chuẩn Vnr.
 handoffs: []
 ---
@@ -42,12 +42,12 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
      - `tasks.md`
      - `constitution.md`
    - Đồng thời nạp các standards của Vnr nếu có:
-     - `vnr-speckit/standards/01-tech-stack.md`
-     - `vnr-speckit/standards/02-architecture-and-structure.md`
-     - `vnr-speckit/standards/03-data-and-auth.md`
-     - `vnr-speckit/standards/04-vnr-framework.md`
-     - `vnr-speckit/standards/05-internal-fe-framework-and-flow.md`
-     - `vnr-speckit/standards/06-team-principles-and-conventions.md`
+     - `vnr-plugin/standards/01-tech-stack.md`
+     - `vnr-plugin/standards/02-architecture-and-structure.md`
+     - `vnr-plugin/standards/03-data-and-auth.md`
+     - `vnr-plugin/standards/04-vnr-framework.md`
+     - `vnr-plugin/standards/05-internal-fe-framework-and-flow.md`
+     - `vnr-plugin/standards/06-team-principles-and-conventions.md`
    - Nếu thiếu `spec.md`, dừng và yêu cầu người dùng chạy command trước đó.
 
 2. **Làm rõ ý định (dynamic)**

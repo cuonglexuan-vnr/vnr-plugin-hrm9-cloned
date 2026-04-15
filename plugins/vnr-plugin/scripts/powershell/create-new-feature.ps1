@@ -17,7 +17,7 @@ $ErrorActionPreference = 'Stop'
 
 # Show help if requested
 if ($Help) {
-    Write-Host "Usage: ./vnr-speckit/scripts/powershell/create-new-feature.ps1 [-Json] [-AllowExistingBranch] [-ShortName <name>] [-Number N] [-Timestamp] <feature description>"
+    Write-Host "Usage: ./vnr-plugin/scripts/powershell/create-new-feature.ps1 [-Json] [-AllowExistingBranch] [-ShortName <name>] [-Number N] [-Timestamp] <feature description>"
     Write-Host ""
     Write-Host "Options:"
     Write-Host "  -Json                 Output in JSON format"
@@ -28,15 +28,15 @@ if ($Help) {
     Write-Host "  -Help                 Show this help message"
     Write-Host ""
     Write-Host "Examples:"
-    Write-Host "  ./vnr-speckit/scripts/powershell/create-new-feature.ps1 'Add user authentication system' -ShortName 'user-auth'"
-    Write-Host "  ./vnr-speckit/scripts/powershell/create-new-feature.ps1 'Implement OAuth2 integration for API'"
-    Write-Host "  ./vnr-speckit/scripts/powershell/create-new-feature.ps1 -Timestamp -ShortName 'user-auth' 'Add user authentication'"
+    Write-Host "  ./vnr-plugin/scripts/powershell/create-new-feature.ps1 'Add user authentication system' -ShortName 'user-auth'"
+    Write-Host "  ./vnr-plugin/scripts/powershell/create-new-feature.ps1 'Implement OAuth2 integration for API'"
+    Write-Host "  ./vnr-plugin/scripts/powershell/create-new-feature.ps1 -Timestamp -ShortName 'user-auth' 'Add user authentication'"
     exit 0
 }
 
 # Check if feature description provided
 if (-not $FeatureDescription -or $FeatureDescription.Count -eq 0) {
-    Write-Error "Usage: ./vnr-speckit/scripts/powershell/create-new-feature.ps1 [-Json] [-AllowExistingBranch] [-ShortName <name>] [-Number N] [-Timestamp] <feature description>"
+    Write-Error "Usage: ./vnr-plugin/scripts/powershell/create-new-feature.ps1 [-Json] [-AllowExistingBranch] [-ShortName <name>] [-Number N] [-Timestamp] <feature description>"
     exit 1
 }
 
@@ -164,7 +164,7 @@ function Get-BranchName {
 # Load common helpers (expected: Get-RepoRoot, Test-HasGit, Resolve-Template)
 . "$PSScriptRoot/common.ps1"
 
-# Use common.ps1 functions which should prioritize vnr-speckit over git
+# Use common.ps1 functions which should prioritize vnr-plugin over git
 $repoRoot = Get-RepoRoot
 
 # Check if git is available at this repo root (not a parent)
@@ -287,7 +287,7 @@ if (-not (Test-Path -PathType Leaf $specFile)) {
     }
 
     if (-not $template) {
-        $template = Join-Path $repoRoot 'vnr-speckit/templates/spec-template.md'
+        $template = Join-Path $repoRoot 'vnr-plugin/templates/spec-template.md'
     }
 
     if ($template -and (Test-Path $template)) {

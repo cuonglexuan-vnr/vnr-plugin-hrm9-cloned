@@ -1,4 +1,4 @@
----
+﻿---
 description: Xác định các điểm còn thiếu rõ ràng trong feature spec hiện tại bằng cách hỏi tối đa 5 câu hỏi trọng tâm và ghi câu trả lời ngược lại vào spec.
 handoffs:
   - label: Build Technical Plan

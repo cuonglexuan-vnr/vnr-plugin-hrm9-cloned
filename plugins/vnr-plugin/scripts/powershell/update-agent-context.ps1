@@ -68,7 +68,7 @@ $KIMI_FILE     = Join-Path $REPO_ROOT 'KIMI.md'
 $TRAE_FILE     = Join-Path $REPO_ROOT '.trae/rules/AGENTS.md'
 $IFLOW_FILE    = Join-Path $REPO_ROOT 'IFLOW.md'
 
-$TEMPLATE_FILE = Join-Path $REPO_ROOT 'vnr-speckit/templates/agent-file-template.md'
+$TEMPLATE_FILE = Join-Path $REPO_ROOT 'vnr-plugin/templates/agent-file-template.md'
 
 # Parsed plan data placeholders
 $script:NEW_LANG = ''
@@ -122,7 +122,7 @@ function Validate-Environment {
     }
     if (-not (Test-Path $TEMPLATE_FILE)) {
         Write-Err "Template file not found at $TEMPLATE_FILE"
-        Write-Info 'Run specify init to scaffold vnr-speckit/templates, or add agent-file-template.md there.'
+        Write-Info 'Run specify init to scaffold vnr-plugin/templates, or add agent-file-template.md there.'
         exit 1
     }
 }

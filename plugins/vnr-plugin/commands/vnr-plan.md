@@ -1,4 +1,4 @@
----
+﻿---
 description: Thực thi workflow lập kế hoạch implementation bằng plan template để sinh ra các design artifacts.
 handoffs: 
   - label: Create Tasks
@@ -21,7 +21,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 ## Pre-Execution Checks
 
 **Kiểm tra extension hooks (trước khi lập kế hoạch)**:
-- Kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root của project hay không.
+- Kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root của project hay không.
 - Nếu có, đọc file này và tìm các entry trong `hooks.before_plan`
 - Nếu YAML không parse được hoặc không hợp lệ, bỏ qua bước hook một cách im lặng và tiếp tục bình thường
 - Bỏ qua các hook có `enabled: false`. Những hook không có trường `enabled` được coi là bật mặc định.
@@ -50,13 +50,13 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 
     Wait for the result of the hook command before proceeding to the Outline.
     ```
-- Nếu không có hook nào được đăng ký hoặc `vnr-speckit/extensions.yml` không tồn tại, bỏ qua im lặng
+- Nếu không có hook nào được đăng ký hoặc `vnr-plugin/extensions.yml` không tồn tại, bỏ qua im lặng
 
 ## Outline
 
-1. **Setup**: Chạy `vnr-speckit/scripts/powershell/setup-plan.ps1 -Json` từ root của repo và parse JSON để lấy `FEATURE_SPEC`, `IMPL_PLAN`, `SPECS_DIR`, `BRANCH`. Tất cả path phải là absolute path. Với chuỗi có dấu nháy đơn như `"I'm Groot"`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` (hoặc dùng double quote nếu có thể: `"I'm Groot"`).
+1. **Setup**: Chạy `vnr-plugin/scripts/powershell/setup-plan.ps1 -Json` từ root của repo và parse JSON để lấy `FEATURE_SPEC`, `IMPL_PLAN`, `SPECS_DIR`, `BRANCH`. Tất cả path phải là absolute path. Với chuỗi có dấu nháy đơn như `"I'm Groot"`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` (hoặc dùng double quote nếu có thể: `"I'm Groot"`).
 
-2. **Load context**: Đọc `FEATURE_SPEC` và `vnr-speckit/memory/constitution.md`. Load `IMPL_PLAN` template (đã được copy sẵn).
+2. **Load context**: Đọc `FEATURE_SPEC` và `vnr-plugin/memory/constitution.md`. Load `IMPL_PLAN` template (đã được copy sẵn).
 
 3. **Thực thi workflow lập plan**: Làm theo đúng cấu trúc trong `IMPL_PLAN` template để:
    - Điền phần Technical Context (đánh dấu các chỗ chưa rõ là `"NEEDS CLARIFICATION"`)
@@ -69,7 +69,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 
 4. **Dừng và báo cáo**: Command kết thúc sau Phase 2 planning. Báo cáo branch, đường dẫn `IMPL_PLAN`, và các artifact đã được sinh ra.
 
-5. **Kiểm tra extension hooks**: Sau khi báo cáo xong, kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root project hay không.
+5. **Kiểm tra extension hooks**: Sau khi báo cáo xong, kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root project hay không.
    - Nếu có, đọc và tìm `hooks.after_plan`
    - Nếu YAML không hợp lệ, bỏ qua im lặng
    - Bỏ qua các hook có `enabled: false`, còn lại coi là enabled mặc định
@@ -94,7 +94,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
        Executing: `/{command}`
        EXECUTE_COMMAND: {command}
        ```
-   - Nếu không có hook hoặc không có file `vnr-speckit/extensions.yml`, bỏ qua im lặng
+   - Nếu không có hook hoặc không có file `vnr-plugin/extensions.yml`, bỏ qua im lặng
 
 ## Phases
 
@@ -137,7 +137,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
    - Bỏ qua nếu project hoàn toàn internal (build scripts, one-off tools, v.v.)
 
 3. **Cập nhật agent context**:
-   - Chạy `vnr-speckit/scripts/powershell/update-agent-context.ps1 -AgentType claude`
+   - Chạy `vnr-plugin/scripts/powershell/update-agent-context.ps1 -AgentType claude`
    - Các script này sẽ detect AI agent hiện đang dùng
    - Cập nhật đúng file context dành cho agent tương ứng
    - Chỉ thêm công nghệ mới từ plan hiện tại

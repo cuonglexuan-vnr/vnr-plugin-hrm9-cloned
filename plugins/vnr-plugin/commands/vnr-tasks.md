@@ -1,4 +1,4 @@
----
+﻿---
 description: Tạo file tasks.md có thể thực thi ngay, được sắp xếp theo dependency, dựa trên các design artifact hiện có của feature.
 handoffs: 
   - label: Analyze For Consistency
@@ -20,13 +20,13 @@ $ARGUMENTS
 Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (nếu không rỗng).
 
 <framework_to_use>
-**Required**: If doing frontend work, read the file `vnr-speckit/standards/05-internal-fe-framework-and-flow.md`. All controls/components **must** use vnr-module. For example: vnr-grid, vnr-grid-Edit-Incell, vnr-grid-Edit-Inline, vnr-toolbar. All controls/components **MUST** use the control set from vnr-module (e.g., vnr-button, vnr-select, vnr-input, etc.).
+**Required**: If doing frontend work, read the file `vnr-plugin/standards/05-internal-fe-framework-and-flow.md`. All controls/components **must** use vnr-module. For example: vnr-grid, vnr-grid-Edit-Incell, vnr-grid-Edit-Inline, vnr-toolbar. All controls/components **MUST** use the control set from vnr-module (e.g., vnr-button, vnr-select, vnr-input, etc.).
 </framework_to_use>
 
 ## Pre-Execution Checks
 
 **Kiểm tra extension hooks (trước khi tạo tasks)**:
-- Kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root của project hay không.
+- Kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root của project hay không.
 - Nếu có, đọc file này và tìm các entry trong `hooks.before_tasks`
 - Nếu YAML không parse được hoặc không hợp lệ, bỏ qua bước hook một cách im lặng và tiếp tục bình thường
 - Bỏ qua các hook có `enabled: false`. Những hook không có trường `enabled` được coi là bật mặc định.
@@ -55,11 +55,11 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
     
     Wait for the result of the hook command before proceeding to the Outline.
     ```
-- Nếu không có hook nào được đăng ký hoặc `vnr-speckit/extensions.yml` không tồn tại, bỏ qua im lặng
+- Nếu không có hook nào được đăng ký hoặc `vnr-plugin/extensions.yml` không tồn tại, bỏ qua im lặng
 
 ## Outline
 
-1. **Setup**: Chạy `vnr-speckit/scripts/powershell/check-prerequisites.ps1 -Json` từ root của repo và parse `FEATURE_DIR` cùng danh sách `AVAILABLE_DOCS`. Tất cả path phải là absolute path. Với chuỗi có dấu nháy đơn như `"I'm Groot"`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` (hoặc dùng double quote nếu có thể: `"I'm Groot"`).
+1. **Setup**: Chạy `vnr-plugin/scripts/powershell/check-prerequisites.ps1 -Json` từ root của repo và parse `FEATURE_DIR` cùng danh sách `AVAILABLE_DOCS`. Tất cả path phải là absolute path. Với chuỗi có dấu nháy đơn như `"I'm Groot"`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` (hoặc dùng double quote nếu có thể: `"I'm Groot"`).
 
 2. **Load các tài liệu thiết kế**: Đọc từ `FEATURE_DIR`:
    - **Required**: `plan.md` (tech stack, thư viện, structure), `spec.md` (user stories với priority)
@@ -77,7 +77,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
    - Tạo các ví dụ có thể chạy song song cho từng user story
    - Validate tính đầy đủ của task list (mỗi user story phải có đủ task cần thiết và có thể test độc lập)
 
-4. **Sinh `tasks.md`**: Dùng `vnr-speckit/templates/tasks-template.md` làm cấu trúc, điền vào:
+4. **Sinh `tasks.md`**: Dùng `vnr-plugin/templates/tasks-template.md` làm cấu trúc, điền vào:
    - Tên feature chính xác lấy từ `plan.md`
    - Phase 1: Setup tasks (khởi tạo project)
    - Phase 2: Foundational tasks (các phần blocking cho toàn bộ user stories)
@@ -98,7 +98,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
    - Phạm vi MVP đề xuất (thường là chỉ User Story 1)
    - Kết quả validate format: xác nhận rằng **TẤT CẢ** task đều đúng checklist format (checkbox, ID, labels, file paths)
 
-6. **Kiểm tra extension hooks**: Sau khi `tasks.md` được sinh xong, kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root project hay không.
+6. **Kiểm tra extension hooks**: Sau khi `tasks.md` được sinh xong, kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root project hay không.
    - Nếu có, đọc file này và tìm `hooks.after_tasks`
    - Nếu YAML không hợp lệ, bỏ qua im lặng
    - Bỏ qua các hook có `enabled: false`, còn lại coi là enabled mặc định
@@ -123,7 +123,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
        Executing: `/{command}`
        EXECUTE_COMMAND: {command}
        ```
-   - Nếu không có hook hoặc không có file `vnr-speckit/extensions.yml`, bỏ qua im lặng
+   - Nếu không có hook hoặc không có file `vnr-plugin/extensions.yml`, bỏ qua im lặng
 
 Context for task generation: $ARGUMENTS
 

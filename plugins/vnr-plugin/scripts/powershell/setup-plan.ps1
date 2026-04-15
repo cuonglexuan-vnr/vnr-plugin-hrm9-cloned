@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 
 # Show help if requested
 if ($Help) {
-    Write-Output "Usage: ./vnr-speckit/scripts/powershell/setup-plan.ps1 [-Json] [-Help]"
+    Write-Output "Usage: ./vnr-plugin/scripts/powershell/setup-plan.ps1 [-Json] [-Help]"
     Write-Output "  -Json     Output results in JSON format"
     Write-Output "  -Help     Show this help message"
     exit 0
@@ -41,9 +41,9 @@ catch {
     $template = $null
 }
 
-# Fallback path for Vnr speckit template
+# Fallback path for Vnr plugin template
 if (-not $template) {
-    $template = Join-Path $paths.REPO_ROOT 'vnr-speckit/templates/plan-template.md'
+    $template = Join-Path $paths.REPO_ROOT 'vnr-plugin/templates/plan-template.md'
 }
 
 if ($template -and (Test-Path $template)) {

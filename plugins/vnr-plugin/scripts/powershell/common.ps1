@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 # Common PowerShell functions for Vnr plugin
 
-# Find repository root by searching upward for vnr-speckit directory
+# Find repository root by searching upward for vnr-plugin directory
 # This is the primary marker for Vnr plugin projects
 function Find-VnrRoot {
     param([string]$StartDir = (Get-Location).Path)
@@ -13,7 +13,7 @@ function Find-VnrRoot {
     if (-not $current) { return $null }
 
     while ($true) {
-        if (Test-Path -LiteralPath (Join-Path $current "vnr-speckit") -PathType Container) {
+        if (Test-Path -LiteralPath (Join-Path $current "vnr-plugin") -PathType Container) {
             return $current
         }
 
@@ -26,16 +26,16 @@ function Find-VnrRoot {
     }
 }
 
-# Get repository root, prioritizing vnr-speckit directory over git
+# Get repository root, prioritizing vnr-plugin directory over git
 # This prevents using a parent git repo when Vnr plugin is initialized in a subdirectory
 function Get-RepoRoot {
-    # First, look for vnr-speckit directory (Vnr's own marker)
+    # First, look for vnr-plugin directory (Vnr's own marker)
     $vnrRoot = Find-VnrRoot
     if ($vnrRoot) {
         return $vnrRoot
     }
 
-    # Fallback to git if no vnr-speckit found
+    # Fallback to git if no vnr-plugin found
     try {
         $result = git rev-parse --show-toplevel 2>$null
         if ($LASTEXITCODE -eq 0) {
@@ -224,17 +224,17 @@ function Test-DirHasFiles {
 }
 
 # Resolve a template name to a file path using the priority stack:
-#   1. vnr-speckit/templates/overrides/
-#   2. vnr-speckit/presets/<preset-id>/templates/ (sorted by priority from .registry)
-#   3. vnr-speckit/extensions/<ext-id>/templates/
-#   4. vnr-speckit/templates/ (core)
+#   1. vnr-plugin/templates/overrides/
+#   2. vnr-plugin/presets/<preset-id>/templates/ (sorted by priority from .registry)
+#   3. vnr-plugin/extensions/<ext-id>/templates/
+#   4. vnr-plugin/templates/ (core)
 function Resolve-Template {
     param(
         [Parameter(Mandatory = $true)][string]$TemplateName,
         [Parameter(Mandatory = $true)][string]$RepoRoot
     )
 
-    $base = Join-Path $RepoRoot 'vnr-speckit/templates'
+    $base = Join-Path $RepoRoot 'vnr-plugin/templates'
 
     # Priority 1: Project overrides
     $override = Join-Path $base "overrides/$TemplateName.md"
@@ -243,7 +243,7 @@ function Resolve-Template {
     }
 
     # Priority 2: Installed presets (sorted by priority from .registry)
-    $presetsDir = Join-Path $RepoRoot 'vnr-speckit/presets'
+    $presetsDir = Join-Path $RepoRoot 'vnr-plugin/presets'
     if (Test-Path -LiteralPath $presetsDir) {
         $registryFile = Join-Path $presetsDir '.registry'
         $sortedPresets = @()
@@ -283,7 +283,7 @@ function Resolve-Template {
     }
 
     # Priority 3: Extension-provided templates
-    $extDir = Join-Path $RepoRoot 'vnr-speckit/extensions'
+    $extDir = Join-Path $RepoRoot 'vnr-plugin/extensions'
     if (Test-Path -LiteralPath $extDir) {
         foreach ($ext in Get-ChildItem -LiteralPath $extDir -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike '.*' } | Sort-Object Name) {
             $candidate = Join-Path $ext.FullName "templates/$TemplateName.md"

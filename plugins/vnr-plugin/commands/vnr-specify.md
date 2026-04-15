@@ -1,4 +1,4 @@
----
+﻿---
 description: Tạo mới hoặc cập nhật feature specification từ mô tả tính năng bằng ngôn ngữ tự nhiên.
 handoffs: 
   - label: Build Technical Plan
@@ -21,7 +21,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 ## Pre-Execution Checks
 
 **Kiểm tra extension hooks (trước khi tạo đặc tả)**:
-- Kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root của project hay không.
+- Kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root của project hay không.
 - Nếu có, đọc file này và tìm các entry trong `hooks.before_specify`
 - Nếu YAML không parse được hoặc không hợp lệ, bỏ qua bước hook một cách im lặng và tiếp tục bình thường
 - Bỏ qua các hook có `enabled: false`. Những hook không có trường `enabled` được coi là bật mặc định.
@@ -50,7 +50,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 
     Wait for the result of the hook command before proceeding to the Outline.
     ```
-- Nếu không có hook nào được đăng ký hoặc `vnr-speckit/extensions.yml` không tồn tại, bỏ qua im lặng
+- Nếu không có hook nào được đăng ký hoặc `vnr-plugin/extensions.yml` không tồn tại, bỏ qua im lặng
 
 ## Outline
 
@@ -72,14 +72,14 @@ Dựa trên mô tả tính năng đó, thực hiện như sau:
 
 2. **Tạo feature branch** bằng script với `--short-name` (và `--json`). Ở sequential mode, **không** truyền `--number` — script sẽ tự tìm số tiếp theo. Ở timestamp mode, script sẽ tự tạo prefix `YYYYMMDD-HHMMSS`:
 
-   **Branch numbering mode**: Trước khi chạy script, kiểm tra xem `vnr-speckit/init-options.json` có tồn tại không và đọc giá trị `branch_numbering`.
+   **Branch numbering mode**: Trước khi chạy script, kiểm tra xem `vnr-plugin/init-options.json` có tồn tại không và đọc giá trị `branch_numbering`.
    - Nếu là `"timestamp"`, thêm `--timestamp` (Bash) hoặc `-Timestamp` (PowerShell)
    - Nếu là `"sequential"` hoặc không có, không cần thêm flag nào (mặc định)
 
-   - Bash example: `vnr-speckit/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" --json --short-name "user-auth" "Add user authentication"`
-   - Bash (timestamp): `vnr-speckit/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" --json --timestamp --short-name "user-auth" "Add user authentication"`
-   - PowerShell example: `vnr-speckit/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" -Json -ShortName "user-auth" "Add user authentication"`
-   - PowerShell (timestamp): `vnr-speckit/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" -Json -Timestamp -ShortName "user-auth" "Add user authentication"`
+   - Bash example: `vnr-plugin/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" --json --short-name "user-auth" "Add user authentication"`
+   - Bash (timestamp): `vnr-plugin/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" --json --timestamp --short-name "user-auth" "Add user authentication"`
+   - PowerShell example: `vnr-plugin/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" -Json -ShortName "user-auth" "Add user authentication"`
+   - PowerShell (timestamp): `vnr-plugin/scripts/powershell/create-new-feature.ps1 "$ARGUMENTS" -Json -Timestamp -ShortName "user-auth" "Add user authentication"`
 
    **IMPORTANT**:
    - Không truyền `--number` — script sẽ tự xác định số tiếp theo
@@ -88,9 +88,9 @@ Dựa trên mô tả tính năng đó, thực hiện như sau:
    - JSON output sẽ được in ra terminal — luôn dùng nó để lấy `BRANCH_NAME`, `SPEC_FILE`, `FEATURE_DIR`
    - Với chuỗi có dấu nháy đơn như `I'm Groot`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` hoặc dùng double quote nếu có thể
 
-3. Load `vnr-speckit/templates/spec-template.md` để hiểu các section bắt buộc.
+3. Load `vnr-plugin/templates/spec-template.md` để hiểu các section bắt buộc.
 
-4. Load `vnr-speckit/memory/constitution.md` nếu file tồn tại để đảm bảo đặc tả không vi phạm các nguyên tắc kỹ thuật và delivery rules của Vnr.
+4. Load `vnr-plugin/memory/constitution.md` nếu file tồn tại để đảm bảo đặc tả không vi phạm các nguyên tắc kỹ thuật và delivery rules của Vnr.
 
 5. Thực hiện theo luồng sau:
 
@@ -233,7 +233,7 @@ Dựa trên mô tả tính năng đó, thực hiện như sau:
    - mức độ sẵn sàng cho bước tiếp theo (`/vnr-clarify` hoặc `/vnr-plan`)
 
 9. **Kiểm tra extension hooks** sau khi báo cáo xong:
-   - Kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root project hay không
+   - Kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root project hay không
    - Nếu có, đọc và tìm `hooks.after_specify`
    - Nếu YAML không hợp lệ, bỏ qua im lặng
    - Bỏ qua các hook có `enabled: false`, còn lại coi là enabled mặc định
@@ -258,7 +258,7 @@ Dựa trên mô tả tính năng đó, thực hiện như sau:
        Executing: `/{command}`
        EXECUTE_COMMAND: {command}
        ```
-   - Nếu không có hook hoặc không có file `vnr-speckit/extensions.yml`, bỏ qua im lặng
+   - Nếu không có hook hoặc không có file `vnr-plugin/extensions.yml`, bỏ qua im lặng
 
 **NOTE:** Script sẽ tạo branch mới, checkout branch đó và khởi tạo sẵn spec file trước khi ghi nội dung.
 

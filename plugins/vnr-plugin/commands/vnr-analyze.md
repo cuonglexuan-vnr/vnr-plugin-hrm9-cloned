@@ -1,4 +1,4 @@
----
+﻿---
 description: Thực hiện phân tích chéo không phá hủy giữa spec.md, plan.md và tasks.md sau khi sinh task.
 handoffs:
   - label: Implement
@@ -43,12 +43,12 @@ Xác định feature hiện tại và kiểm tra sự tồn tại của các fil
 
 Đồng thời nạp các standards của Vnr:
 
-- `vnr-speckit/standards/01-tech-stack.md`
-- `vnr-speckit/standards/02-architecture-and-structure.md`
-- `vnr-speckit/standards/03-data-and-auth.md`
-- `vnr-speckit/standards/04-internal-be-framework-and-flow.md`
-- `vnr-speckit/standards/05-internal-fe-framework-and-flow.md`
-- `vnr-speckit/standards/06-team-principles-and-conventions.md`
+- `vnr-plugin/standards/01-tech-stack.md`
+- `vnr-plugin/standards/02-architecture-and-structure.md`
+- `vnr-plugin/standards/03-data-and-auth.md`
+- `vnr-plugin/standards/04-internal-be-framework-and-flow.md`
+- `vnr-plugin/standards/05-internal-fe-framework-and-flow.md`
+- `vnr-plugin/standards/06-team-principles-and-conventions.md`
 
 Nếu thiếu bất kỳ file bắt buộc nào, dừng ngay và yêu cầu người dùng chạy command còn thiếu trước đó.
 

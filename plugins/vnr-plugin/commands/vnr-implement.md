@@ -1,4 +1,4 @@
----
+﻿---
 description: Thực thi implementation plan bằng cách xử lý và triển khai toàn bộ các task được định nghĩa trong tasks.md
 ---
 
@@ -11,13 +11,13 @@ $ARGUMENTS
 Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (nếu không rỗng).
 
 <framework_to_use>
-**Required**: Read the file `vnr-speckit/standards/05-internal-fe-framework-and-flow.md`. All controls/components **must** use vnr-module. For example: vnr-grid, vnr-grid-Edit-Incell, vnr-grid-Edit-Inline, vnr-toolbar. All controls/components **MUST** use the control set from vnr-module (e.g., vnr-button, vnr-select, vnr-input, etc.).
+**Required**: Read the file `vnr-plugin/standards/05-internal-fe-framework-and-flow.md`. All controls/components **must** use vnr-module. For example: vnr-grid, vnr-grid-Edit-Incell, vnr-grid-Edit-Inline, vnr-toolbar. All controls/components **MUST** use the control set from vnr-module (e.g., vnr-button, vnr-select, vnr-input, etc.).
 </framework_to_use>
 
 ## Pre-Execution Checks
 
 **Kiểm tra extension hooks (trước khi implement)**:
-- Kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root của project hay không.
+- Kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root của project hay không.
 - Nếu có, đọc file này và tìm các entry trong `hooks.before_implement`
 - Nếu YAML không parse được hoặc không hợp lệ, bỏ qua bước hook một cách im lặng và tiếp tục bình thường
 - Bỏ qua các hook có `enabled: false`. Những hook không có trường `enabled` được coi là bật mặc định.
@@ -46,15 +46,15 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
     
     Wait for the result of the hook command before proceeding to the Outline.
     ```
-- Nếu không có hook nào được đăng ký hoặc `vnr-speckit/extensions.yml` không tồn tại, bỏ qua im lặng
+- Nếu không có hook nào được đăng ký hoặc `vnr-plugin/extensions.yml` không tồn tại, bỏ qua im lặng
 
 ## Outline
 
 <framework_to_use>
-**Required**: If doing frontend work, read the file `vnr-speckit/standards/05-internal-fe-framework-and-flow.md`. All controls/components **must** use vnr-module. For example: vnr-grid, vnr-grid-Edit-Incell, vnr-grid-Edit-Inline, vnr-toolbar. All controls/components **MUST** use the control set from vnr-module (e.g., vnr-button, vnr-select, vnr-input, etc.).
+**Required**: If doing frontend work, read the file `vnr-plugin/standards/05-internal-fe-framework-and-flow.md`. All controls/components **must** use vnr-module. For example: vnr-grid, vnr-grid-Edit-Incell, vnr-grid-Edit-Inline, vnr-toolbar. All controls/components **MUST** use the control set from vnr-module (e.g., vnr-button, vnr-select, vnr-input, etc.).
 </framework_to_use>
 
-1. Chạy `vnr-speckit/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks` từ root của repo và parse `FEATURE_DIR` cùng danh sách `AVAILABLE_DOCS`. Tất cả path phải là absolute path. Với chuỗi có dấu nháy đơn như `"I'm Groot"`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` (hoặc dùng double quote nếu có thể: `"I'm Groot"`).
+1. Chạy `vnr-plugin/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks` từ root của repo và parse `FEATURE_DIR` cùng danh sách `AVAILABLE_DOCS`. Tất cả path phải là absolute path. Với chuỗi có dấu nháy đơn như `"I'm Groot"`, dùng escape phù hợp: ví dụ `'I'\''m Groot'` (hoặc dùng double quote nếu có thể: `"I'm Groot"`).
 
 2. **Kiểm tra trạng thái checklist** (nếu `FEATURE_DIR/checklists/` tồn tại):
    - Quét tất cả file checklist trong thư mục `checklists/`
@@ -94,7 +94,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
    - **IF EXISTS**: Đọc thư mục `contracts/` để lấy API specifications và test requirements
    - **IF EXISTS**: Đọc `research.md` để lấy các quyết định kỹ thuật và ràng buộc
    - **IF EXISTS**: Đọc `quickstart.md` để lấy các integration scenarios
-   - **IF EXISTS**: Đọc `vnr-speckit/memory/constitution.md` để đảm bảo implementation không vi phạm các nguyên tắc kỹ thuật, design system, các framework nội bộ và workflow rules đã được xác lập
+   - **IF EXISTS**: Đọc `vnr-plugin/memory/constitution.md` để đảm bảo implementation không vi phạm các nguyên tắc kỹ thuật, design system, các framework nội bộ và workflow rules đã được xác lập
 
 4. **Project Setup Verification**:
    - **REQUIRED**: Tạo hoặc xác minh các file ignore dựa trên setup thực tế của project
@@ -178,7 +178,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 
 Lưu ý: Command này giả định rằng đã có một task breakdown đầy đủ trong `tasks.md`. Nếu task còn thiếu hoặc chưa hoàn chỉnh, hãy gợi ý chạy `/vnr-tasks` trước để regenerate task list.
 
-10. **Kiểm tra extension hooks**: Sau khi completion validation xong, kiểm tra xem `vnr-speckit/extensions.yml` có tồn tại ở root project hay không.
+10. **Kiểm tra extension hooks**: Sau khi completion validation xong, kiểm tra xem `vnr-plugin/extensions.yml` có tồn tại ở root project hay không.
     - Nếu có, đọc file này và tìm `hooks.after_implement`
     - Nếu YAML không hợp lệ, bỏ qua im lặng
     - Bỏ qua các hook có `enabled: false`, còn lại coi là enabled mặc định
@@ -203,4 +203,4 @@ Lưu ý: Command này giả định rằng đã có một task breakdown đầy 
         Executing: `/{command}`
         EXECUTE_COMMAND: {command}
         ```
-    - Nếu không có hook hoặc không có file `vnr-speckit/extensions.yml`, bỏ qua im lặng
+    - Nếu không có hook hoặc không có file `vnr-plugin/extensions.yml`, bỏ qua im lặng

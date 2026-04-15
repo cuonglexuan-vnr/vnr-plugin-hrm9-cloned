@@ -1,4 +1,4 @@
----
+﻿---
 description: Tạo mới hoặc cập nhật Vnr constitution từ các tiêu chuẩn Vnr và giữ đồng bộ với các command phụ thuộc.
 handoffs:
   - label: Build Specification
@@ -16,7 +16,7 @@ Bạn **PHẢI** xem xét input của người dùng trước khi tiếp tục (
 
 ## Outline
 
-Bạn đang cập nhật project constitution tại `vnr-speckit/memory/constitution.md`.
+Bạn đang cập nhật project constitution tại `vnr-plugin/memory/constitution.md`.
 
 File này là nguồn sự thật trung tâm cho các quy tắc kỹ thuật của Vnr và sẽ được các command phía sau sử dụng.
 Nhiệm vụ của bạn là:
@@ -27,16 +27,16 @@ Nhiệm vụ của bạn là:
 
 Thực hiện theo luồng sau:
 
-1. Tải constitution hiện tại tại `vnr-speckit/memory/constitution.md`.
+1. Tải constitution hiện tại tại `vnr-plugin/memory/constitution.md`.
    - Nếu chưa tồn tại, tạo mới từ đầu.
 
 2. Tải và sử dụng các standards sau làm nguồn đầu vào chính:
-   - `vnr-speckit/standards/01-tech-stack.md`
-   - `vnr-speckit/standards/02-architecture-and-structure.md`
-   - `vnr-speckit/standards/03-data-and-auth.md`
-   - `vnr-speckit/standards/04-internal-be-framework-and-flow.md`
-   - `vnr-speckit/standards/05-internal-fe-framework-and-flow.md`
-   - `vnr-speckit/standards/06-team-principles-and-conventions.md`
+   - `vnr-plugin/standards/01-tech-stack.md`
+   - `vnr-plugin/standards/02-architecture-and-structure.md`
+   - `vnr-plugin/standards/03-data-and-auth.md`
+   - `vnr-plugin/standards/04-internal-be-framework-and-flow.md`
+   - `vnr-plugin/standards/05-internal-fe-framework-and-flow.md`
+   - `vnr-plugin/standards/06-team-principles-and-conventions.md`
 
 3. Thu thập / suy ra nội dung constitution:
    - Nếu người dùng có cung cấp input rõ ràng, ưu tiên dùng input đó.
@@ -44,7 +44,7 @@ Thực hiện theo luồng sau:
    - Giữ lại nội dung constitution cũ nếu vẫn còn phù hợp.
    - Nếu thiếu, không đọc được, hoặc file standards rỗng, dừng lại và báo đúng tên file.
 
-4. Soạn hoặc cập nhật `vnr-speckit/memory/constitution.md`:
+4. Soạn hoặc cập nhật `vnr-plugin/memory/constitution.md`:
    - Quy tắc phải ngắn gọn, rõ ràng, có thể kiểm chứng.
    - Dùng **MUST** cho các quy định bắt buộc.
    - Chỉ dùng **SHOULD** khi có thể chấp nhận ngoại lệ.
@@ -66,15 +66,15 @@ Thực hiện theo luồng sau:
      - `TODO(RATIFIED_DATE): chưa xác định ngày thông qua ban đầu`
 
 6. Rà soát các file downstream để đảm bảo đồng bộ:
-   - `vnr-speckit/commands/vnr-specify.md`
-   - `vnr-speckit/commands/vnr-plan.md`
-   - `vnr-speckit/commands/vnr-tasks.md`
-   - `vnr-speckit/commands/vnr-implement.md`
-   - `vnr-speckit/commands/vnr-clarify.md`
-   - `vnr-speckit/commands/vnr-analyze.md`
-   - `vnr-speckit/commands/vnr-checklist.md`
-   - `vnr-speckit/skills/vnr-context-retrieval.md`
-   - `vnr-speckit/hooks/pre-flight-check.md`
+   - `vnr-plugin/commands/vnr-specify.md`
+   - `vnr-plugin/commands/vnr-plan.md`
+   - `vnr-plugin/commands/vnr-tasks.md`
+   - `vnr-plugin/commands/vnr-implement.md`
+   - `vnr-plugin/commands/vnr-clarify.md`
+   - `vnr-plugin/commands/vnr-analyze.md`
+   - `vnr-plugin/commands/vnr-checklist.md`
+   - `vnr-plugin/skills/vnr-context-retrieval.md`
+   - `vnr-plugin/hooks/pre-flight-check.md`
 
 7. Thêm một Sync Impact Report ngắn dưới dạng HTML comment ở đầu file constitution:
 
@@ -89,15 +89,15 @@ Thực hiện theo luồng sau:
    - Removed sections:
      - ...
    - Downstream files reviewed:
-     - [status] vnr-speckit/commands/vnr-specify.md
-     - [status] vnr-speckit/commands/vnr-plan.md
-     - [status] vnr-speckit/commands/vnr-tasks.md
-     - [status] vnr-speckit/commands/vnr-implement.md
-     - [status] vnr-speckit/commands/vnr-clarify.md
-     - [status] vnr-speckit/commands/vnr-analyze.md
-     - [status] vnr-speckit/commands/vnr-checklist.md
-     - [status] vnr-speckit/skills/vnr-context-retrieval.md
-     - [status] vnr-speckit/hooks/pre-flight-check.md
+     - [status] vnr-plugin/commands/vnr-specify.md
+     - [status] vnr-plugin/commands/vnr-plan.md
+     - [status] vnr-plugin/commands/vnr-tasks.md
+     - [status] vnr-plugin/commands/vnr-implement.md
+     - [status] vnr-plugin/commands/vnr-clarify.md
+     - [status] vnr-plugin/commands/vnr-analyze.md
+     - [status] vnr-plugin/commands/vnr-checklist.md
+     - [status] vnr-plugin/skills/vnr-context-retrieval.md
+     - [status] vnr-plugin/hooks/pre-flight-check.md
    - Follow-up TODOs:
      - ...
    -->
@@ -117,7 +117,7 @@ Thực hiện theo luồng sau:
    - không thêm nội dung chung chung không có trong standards của Vnr
 
 9. Ghi đè kết quả vào:
-   - `vnr-speckit/memory/constitution.md`
+   - `vnr-plugin/memory/constitution.md`
 
 10. Sau khi hoàn tất, trả lời người dùng với phần tóm tắt:
    - version mới và lý do tăng version
