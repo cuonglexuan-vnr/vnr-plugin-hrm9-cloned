@@ -2,8 +2,9 @@
 name: "vnr-auto-pipeline"
 description: >-
   Pipeline tự động từ spec → report: Plan → Tasks → QC → Implement → Unit Test →
-  Arch + Sec Review (song song) → Run Tests → E2E → Report.
+  Arch + Sec Review (song song) → Run Tests → Report.
   Checkpoint confirm sau mỗi bước quan trọng.
+  [Step E2E tạm disabled — future improvement khi kiến trúc plugin support E2E]
 argument-hint: "<feature-name> [--from=N]"
 compatibility: "Requires spec-kit project structure with vnr-plugin/ directory"
 user-invocable: true
@@ -97,13 +98,13 @@ Hiển thị progress tracker:
  BE: ./HRM9/  |  FE: ./Frontend/
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  ⬜ Step 1    Plan + Tasks
- ⬜ Step 2a   QC Generate (e2e stubs)
+ ⬜ Step 2a   QC Generate (test scenarios)
  ⬜ Step 2b   Testcase Writer (testcases.md)
  ⬜ Step 3    Implement
  ⬜ Step 4    Unit Test Write
  ⬜ Step 5+6  Arch Review + Security Review
  ⬜ Step 7    Run Tests
- ⬜ Step 8    E2E Automation
+ ⏭ Step 8    E2E Automation [DISABLED — future improvement]
  ⬜ Step 9    Report
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Bắt đầu pipeline? [yes] / [no]
@@ -153,7 +154,7 @@ Skill `vnr-tasks` sẽ đọc `vnr-plugin/agents/vnr-task-breaker.md` nội bộ
 
 Dispatch **cả 2 Agent tool calls trong cùng 1 message**:
 
-### Step 2a — QC Generate (e2e stubs)
+### Step 2a — QC Generate (test scenarios)
 
 ```
 Dùng Agent tool:
@@ -170,17 +171,14 @@ Dùng Agent tool:
     - vnr-plugin/standards/03-data-and-auth.md
     - vnr-plugin/standards/05-internal-fe-framework-and-flow.md
 
-    CẤU TRÚC SOURCE: ./Frontend/ là codebase FE, e2e tests tại ./Frontend/e2e/
-
     THỰC HIỆN:
     1. Tạo specs/<feature>/test-scenarios.md:
        - Nhóm: Happy Path, Validation & Error, Authorization, Edge Cases
        - Format: Given/When/Then với TC-ID, Priority (High/Medium/Low), Role
-    2. Tạo ./Frontend/e2e/<feature>.e2e.spec.ts:
-       - test.todo() cho mỗi scenario, group bằng test.describe
-       - Không implement body — chỉ stubs
 
-    BÁO CÁO: số scenarios per nhóm, path 2 files.
+    LƯU Ý: KHÔNG tạo ./Frontend/e2e/<feature>.e2e.spec.ts (E2E disabled — future improvement)
+
+    BÁO CÁO: số scenarios per nhóm, path file.
 ```
 
 ### Step 2b — Testcase Writer
@@ -216,7 +214,6 @@ Dùng Agent tool:
 ```
 ✅ Step 2 hoàn thành
   Step 2a: test-scenarios.md — [N scenarios] (H High, M Medium, L Low)
-           e2e stubs — [N test.todo()] in ./Frontend/e2e/<feature>.e2e.spec.ts
   Step 2b: testcases.md — [N testcases] (P0/P1/P2/P3)
 → Tiếp tục Step 3? [yes] / [review scenarios/testcases] / [abort]
 ```
@@ -278,20 +275,18 @@ Dùng Agent tool:
     2. FRONTEND (Jasmine): test per Component + Service
        - Output: ./Frontend/projects/<remote-app>/**/*.spec.ts
        - Create, load on init, empty state, HTTP calls
-    3. PLAYWRIGHT: implement body cho tất cả Happy Path (thay test.todo)
-       - File: ./Frontend/e2e/<feature>.e2e.spec.ts
-       - Giữ test.todo cho scenarios cần data phức tạp
+    3. PLAYWRIGHT E2E: SKIP — E2E disabled (future improvement khi kiến trúc plugin support)
 
-    TARGET: coverage ≥ 80%
+    TARGET: coverage ≥ 80% (BE + FE unit tests)
     KHÔNG modify source code — chỉ viết test files.
-    BÁO CÁO: số test methods (BE / FE), số Playwright stubs implemented.
+    BÁO CÁO: số test methods (BE / FE).
 ```
 
 **Không checkpoint** — tự động chuyển sang Step 5+6.
 
 ```
 ✅ Step 4 hoàn thành
-  BE: [N methods] | FE: [N specs] | Playwright: [X/Y Happy Path implemented]
+  BE: [N methods] | FE: [N specs]
 → Chuyển sang Step 5+6 (Review song song)...
 ```
 
@@ -397,27 +392,15 @@ Parse kết quả: Total / Passed / Failed / Skipped / Coverage.
 
 ---
 
-## Step 8 — E2E Automation (Playwright)
+## Step 8 — E2E Automation (Playwright) [DISABLED]
 
-```bash
-# Health check backend
-HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:5001/health 2>/dev/null || echo "000")
-
-if [ "$HTTP_CODE" != "200" ]; then
-  echo "⚠️ Backend API chưa chạy (HTTP $HTTP_CODE). SKIP E2E — không FAIL pipeline."
-  echo "Start bằng: cd ./HRM9 && dotnet run --project <ApiProject>"
-else
-  cd ./Frontend && rtk npx playwright test e2e/<feature>.e2e.spec.ts --reporter=list
-fi
-```
-
-Parse: X passed, Y failed, Z skipped (test.todo = skipped).
-
-**Không checkpoint** — tự động chuyển sang Step 9.
+> ⏭ **Step này tạm thời bị disable** — kiến trúc plugin hiện chưa support E2E test.
+> Tự động bỏ qua và chuyển sang Step 9.
+>
+> _Future improvement: Enable lại khi hạ tầng E2E được setup (Playwright, CI runner, test environment)._
 
 ```
-✅ Step 8 hoàn thành
-  E2E: X passed, Y todo / ⚠️ tất cả stubs / ⛔ X failed / ⏭ SKIPPED (API down)
+⏭ Step 8 SKIPPED — E2E Automation disabled (future improvement)
 → Chuyển sang Step 9 (Report)...
 ```
 
@@ -436,7 +419,6 @@ Dùng Agent tool:
     CẤU TRÚC SOURCE:
     - ./HRM9/ = backend (.NET Framework 4.6.2)
     - ./Frontend/ = frontend (Angular)
-    - Playwright screenshots: ./Frontend/test-results/ và ./Frontend/playwright-report/
 
     ĐỌC SPEC & ARTIFACTS:
     - specs/<feature>/spec.md
@@ -449,11 +431,11 @@ Dùng Agent tool:
     - Step 5: Architecture Review verdict + findings
     - Step 6: Security Review verdict + findings
     - Step 7: Unit Test results (total, passed, failed)
-    - Step 8: E2E results (passed, failed, todo)
+    - Step 8: SKIPPED (E2E disabled — future improvement)
 
     THỰC HIỆN:
     1. Tạo specs/<feature>/result/final-report.md
-       - Summary table: Arch | Security | Unit Tests | E2E
+       - Summary table: Arch | Security | Unit Tests | E2E (N/A)
        - Findings chi tiết từ mỗi review step
        - Files changed:
          cd ./HRM9 && git diff --stat HEAD~5
@@ -463,7 +445,6 @@ Dùng Agent tool:
     2. Tạo specs/<feature>/result/user-guide.md
        - Tiếng Việt, hướng end-user
        - Menu path, chức năng, phân quyền, FAQ
-       - Screenshots: từ ./Frontend/test-results/ (nếu có)
 
     BÁO CÁO: path 2 files, tóm tắt verdict tổng.
 ```
@@ -478,7 +459,7 @@ Dùng Agent tool:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  ✅ Plan + Tasks    ✅ QC + Testcases   ✅ Implement
  ✅ Unit Tests      ✅ Arch Review      ✅ Security
- ✅ Run Tests       ✅ E2E              ✅ Report
+ ✅ Run Tests       ⏭ E2E (disabled)   ✅ Report
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Artifacts:
   specs/<feature>/result/final-report.md
@@ -516,6 +497,6 @@ Next (commit riêng từng codebase):
 | Step 3 → 4 | Build thành công (0 error) |
 | Step 4 → 5+6 | Tự động — không cần approve |
 | Step 5+6 → 7 | Arch PASS + Security PASS (hoặc user override WARN) |
-| Step 7 → 8 | Unit test 0 failures |
-| Step 8 → 9 | Tự động — WARN nếu có failures |
+| Step 7 → 8 | Tự động — Step 8 DISABLED, nhảy thẳng sang Step 9 |
+| Step 8 → 9 | Tự động — Step 8 DISABLED |
 | Step 9 → PR | Sign-off checklist đầy đủ |

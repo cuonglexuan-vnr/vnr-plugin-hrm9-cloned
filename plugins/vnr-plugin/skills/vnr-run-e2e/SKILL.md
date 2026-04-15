@@ -6,6 +6,8 @@ description: >-
 argument-hint: "<feature-name> [--headed] [--grep=pattern] [--update-snapshots]"
 compatibility: "Requires ./Frontend/e2e/<feature>.e2e.spec.ts"
 user-invocable: true
+enabled: false
+# DISABLED — kiến trúc plugin hiện chưa support E2E test (future improvement)
 ---
 
 ## User Input
